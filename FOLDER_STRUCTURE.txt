@@ -1,0 +1,149 @@
+📁 PROJECT FOLDER STRUCTURE
+===========================
+
+rag-chatbot/                          ← Main project folder
+│
+├── 📄 README.md                      ← Comprehensive documentation (START HERE!)
+├── 📄 QUICKSTART.txt                 ← Quick start guide
+├── 📄 REQUIREMENTS_EXPLAINED.txt     ← What each package does
+│
+├── 🔧 Configuration Files
+│   ├── config.py                     ← Application settings
+│   ├── .env.example                  ← Template for .env (copy and rename to .env)
+│   ├── .env                          ← Your actual API keys (NEVER commit this!)
+│   ├── .gitignore                    ← Tells git what to ignore
+│   └── requirements.txt              ← Python package list
+│
+├── 🚀 Startup Scripts
+│   ├── main.py                       ← START HERE! Runs the app
+│   ├── run.bat                       ← Windows quick start
+│   ├── run.sh                        ← Linux/Mac quick start
+│   └── test_api.py                   ← Test the API with sample questions
+│
+├── 📱 app/                           ← Main application code
+│   │
+│   ├── __init__.py                   ← Package initializer
+│   │
+│   ├── 🌐 api/                       ← REST API endpoints
+│   │   ├── __init__.py
+│   │   └── routes.py                 ← Chat, document loading endpoints
+│   │                                   - POST /api/chat (main endpoint!)
+│   │                                   - POST /api/load-documents
+│   │                                   - GET /api/documents
+│   │
+│   ├── 🧠 rag/                       ← RAG logic (core of system)
+│   │   ├── __init__.py
+│   │   ├── document_loader.py        ← Reads PDFs and text files
+│   │   ├── embeddings.py             ← Converts text to vectors (embeddings)
+│   │   └── vector_store.py           ← Stores and searches vectors
+│   │
+│   └── 📊 models/                    ← Data models
+│       ├── __init__.py
+│       └── schemas.py                ← Request/response formats
+│
+└── 📚 data/                          ← Data storage
+    │
+    ├── 📄 documents/                 ← Your documents go here!
+    │   └── sample_ai_guide.txt       ← Example document (for testing)
+    │
+    └── 🗄️  vectors/                  ← Vector database (auto-created)
+        └── (embeddings stored here after loading documents)
+
+
+═══════════════════════════════════════════════════════════════════
+
+QUICK FILE PURPOSES:
+════════════════════
+
+MUST READ:
+  README.md            Complete guide on how everything works
+  QUICKSTART.txt       Fast setup instructions
+
+CONFIGURATION:
+  .env                 Your API keys and settings (create from .env.example)
+  config.py            Application configuration
+
+MAIN APPLICATION:
+  main.py              Starts the FastAPI server (RUN THIS!)
+  test_api.py          Tests the API with sample questions
+
+BACKEND LOGIC:
+  app/api/routes.py           API endpoints
+  app/rag/document_loader.py  Reads your documents
+  app/rag/embeddings.py       Creates vector representations
+  app/rag/vector_store.py     Stores and searches vectors
+  app/models/schemas.py       Data formats
+
+YOUR DATA:
+  data/documents/             PUT YOUR DOCUMENTS HERE
+  data/vectors/               Where embeddings are stored
+
+
+═══════════════════════════════════════════════════════════════════
+
+TYPICAL WORKFLOW:
+═════════════════
+
+1. Setup:
+   ✓ Copy .env.example → .env
+   ✓ Add your OpenAI API key to .env
+   ✓ Run: pip install -r requirements.txt
+
+2. Start Server:
+   ✓ Run: python main.py
+   ✓ See "Uvicorn running on http://127.0.0.1:8000"
+
+3. Load Documents:
+   ✓ Add PDFs/text files to data/documents/
+   ✓ Call: POST http://127.0.0.1:8000/api/load-documents
+
+4. Chat:
+   ✓ Call: POST http://127.0.0.1:8000/api/chat
+   ✓ Ask any question about your documents
+   ✓ Get AI-powered answers!
+
+
+═══════════════════════════════════════════════════════════════════
+
+FILE RELATIONSHIPS:
+═══════════════════
+
+main.py
+  └─→ config.py (loads settings)
+  └─→ app/api/routes.py (defines endpoints)
+        └─→ app/rag/document_loader.py (loads documents)
+        └─→ app/rag/embeddings.py (creates vectors)
+        └─→ app/rag/vector_store.py (stores/searches vectors)
+        └─→ app/models/schemas.py (validates data)
+
+When you start main.py:
+  1. Server starts
+  2. Loads config from .env
+  3. API endpoints become available
+  4. You can call /api/load-documents
+  5. You can call /api/chat to ask questions
+
+
+═══════════════════════════════════════════════════════════════════
+
+IMPORTANT NOTES:
+════════════════
+
+❌ DON'T:
+  - Commit .env file to git (it has secrets!)
+  - Edit REQUIREMENTS_EXPLAINED.txt (it's just info)
+  - Manually edit data/vectors/ (it's auto-managed)
+  - Add thousands of large documents (will use RAM)
+
+✅ DO:
+  - Add your documents to data/documents/
+  - Keep your API key safe in .env
+  - Read README.md for detailed explanations
+  - Run test_api.py to verify everything works
+  - Start with small test documents
+
+═══════════════════════════════════════════════════════════════════
+
+That's it! You have everything needed to build an AI-powered
+chatbot that uses your own documents. Start with README.md
+and QUICKSTART.txt to get going! 🚀

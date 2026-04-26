@@ -1,0 +1,294 @@
+🧠 HOW RAG (Retrieval-Augmented Generation) WORKS
+=================================================
+
+
+STEP 1: SETUP PHASE (First Time)
+════════════════════════════════════════════════════════════════
+
+You add documents:
+    📄 guide.pdf  →
+    📄 report.txt →  [Document Loader]  →  Splits into chunks
+    📄 blog.md    →
+
+                            ↓
+
+Chunks are converted to vectors:
+
+    "AI is transforming..." → [0.23, -0.45, 0.89, ...] (1536 numbers)
+    "Machine learning is..."  → [0.31, -0.51, 0.76, ...]
+    "Neural networks help..."  → [0.19, -0.42, 0.81, ...]
+
+                            ↓
+
+Vectors stored in database:
+
+    Vector DB:
+    ┌─────────────────────────────────┐
+    │ ID  │ Vector        │ Text      │
+    ├─────────────────────────────────┤
+    │ 1   │ [0.23, ...]   │ "AI is.." │
+    │ 2   │ [0.31, ...]   │ "ML is.." │
+    │ 3   │ [0.19, ...]   │ "NN help" │
+    └─────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 2: QUERY PHASE (When User Asks Question)
+═════════════════════════════════════════════════
+
+User asks:  "What is Machine Learning?"
+
+                    ↓
+
+1. CONVERT TO VECTOR:
+   Question: "What is Machine Learning?"
+   ↓
+   Vector: [0.32, -0.49, 0.79, ...] (same way as document chunks)
+
+                    ↓
+
+2. SEARCH FOR SIMILAR VECTORS:
+
+   Compare question vector with all document vectors:
+
+   Question vector: [0.32, -0.49, 0.79, ...]
+
+   Vs. Document 1: [0.23, -0.45, 0.89, ...]  → Similarity: 0.92 ⭐⭐⭐
+   Vs. Document 2: [0.31, -0.51, 0.76, ...]  → Similarity: 0.88 ⭐⭐
+   Vs. Document 3: [0.15, -0.30, 0.60, ...]  → Similarity: 0.61 ⭐
+
+   Take top 3 most relevant documents ↓
+
+                    ↓
+
+3. BUILD AUGMENTED PROMPT:
+
+   System builds a prompt with retrieved documents:
+
+   ┌───────────────────────────────────────────────────┐
+   │ Based on the following documents:                 │
+   │                                                   │
+   │ [From guide.pdf]:                                 │
+   │ "Machine Learning is a subset of AI that..."      │
+   │                                                   │
+   │ [From report.txt]:                                │
+   │ "ML algorithms learn patterns from data..."       │
+   │                                                   │
+   │ [From blog.md]:                                   │
+   │ "There are three types of ML: supervised..."      │
+   │                                                   │
+   │ QUESTION: What is Machine Learning?              │
+   │                                                   │
+   │ Please answer based on the documents above.       │
+   └───────────────────────────────────────────────────┘
+
+                    ↓
+
+4. SEND TO GPT:
+
+   Augmented Prompt  ─→  OpenAI GPT API  ─→  Generates Answer
+
+   (GPT uses documents to give accurate answer about YOUR data)
+
+                    ↓
+
+5. RETURN ANSWER:
+
+   {
+     "question": "What is Machine Learning?",
+     "answer": "Based on the documents, Machine Learning is...",
+     "sources": ["guide.pdf", "report.txt", "blog.md"],
+     "relevance_score": 0.92
+   }
+
+                    ↓
+
+   User sees: Smart answer based on THEIR documents! ✅
+
+
+═══════════════════════════════════════════════════════════════════
+
+WHY THIS IS BETTER:
+═══════════════════
+
+WITHOUT RAG (Regular ChatGPT):
+  User: "What does my company document say?"
+  GPT: "I don't have access to your documents"
+  ❌ Can't answer
+
+WITH RAG (Our System):
+  User: "What does my company document say?"
+  RAG: 1. Finds relevant parts
+       2. Adds them to prompt
+       3. Sends to GPT
+       4. GPT answers based on YOUR docs
+  ✅ Accurate answer!
+
+
+═══════════════════════════════════════════════════════════════════
+
+VECTOR SIMILARITY (How Search Works):
+═════════════════════════════════════
+
+Vectors are lists of numbers representing meaning:
+
+"Hello world" → [0.1, 0.2, 0.3, ...]
+"Hi there"    → [0.11, 0.21, 0.29, ...]  (similar vectors!)
+"Cat food"    → [0.9, 0.8, 0.7, ...]     (different vector)
+
+Similarity Score = Cosine Similarity (0 to 1)
+  1.0 = Identical meaning
+  0.9+ = Very similar
+  0.5 = Somewhat related
+  0.0 = Completely different
+
+How similarity is calculated:
+  ┌─────────────────────────────────────────┐
+  │ Cosine Similarity Formula:              │
+  │                                         │
+  │ similarity = (A · B) / (|A| × |B|)      │
+  │                                         │
+  │ Where A and B are vectors               │
+  │ · means dot product                     │
+  │ |A| means length/magnitude              │
+  └─────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════
+
+EMBEDDINGS (Vector Creation):
+════════════════════════════
+
+What is an embedding?
+  A vector representation of text meaning
+
+How it's created:
+  Text → OpenAI Embedding API → Vector (1536 dimensions)
+
+Why 1536?
+  OpenAI's text-embedding-3-small model outputs 1536-dimensional vectors
+  Each dimension captures some aspect of meaning
+  We don't need to understand each dimension
+
+Benefits:
+  ✓ Similar texts have similar vectors
+  ✓ Can compare meanings mathematically
+  ✓ Fast similarity search
+  ✓ Works across different languages
+  ✓ Captures semantic meaning
+
+
+═══════════════════════════════════════════════════════════════════
+
+CHUNKING (Breaking Documents):
+══════════════════════════════
+
+Why chunk documents?
+  - Embeddings work better with smaller text blocks
+  - Provides more precise search results
+  - Reduces context window usage
+  - Easier to track sources
+
+Example:
+
+Original Document (2000 characters):
+  "Chapter 1: Introduction to AI.
+   AI is transforming... [long content] ...future possibilities."
+
+                    ↓ (Split into chunks)
+
+Chunks (500 chars each):
+  Chunk 1: "Chapter 1: Introduction to AI. AI is transforming..."
+  Chunk 2: "...neural networks are... learning algorithms enable..."
+  Chunk 3: "...supervised learning helps... classification tasks..."
+  Chunk 4: "...future possibilities for AI applications..."
+
+Each chunk is embedded separately for better search!
+
+
+═══════════════════════════════════════════════════════════════════
+
+THE COMPLETE FLOW:
+══════════════════
+
+                    USER
+                      ↓
+        1. "Load documents" request
+                      ↓
+            [Document Loader]
+                      ↓
+        Split into chunks (500 chars)
+                      ↓
+            [Embeddings Manager]
+                      ↓
+        Convert each chunk to vector
+                      ↓
+             [Vector Store]
+                      ↓
+        Store vectors in database
+                      ↓
+              Database Ready! ✓
+                      ↓
+        2. "Chat" request with question
+                      ↓
+            [Embeddings Manager]
+                      ↓
+        Convert question to vector
+                      ↓
+             [Vector Store]
+                      ↓
+        Find top-k similar vectors
+                      ↓
+        Retrieve matching documents
+                      ↓
+         [Routes / Prompt Builder]
+                      ↓
+        Create augmented prompt
+                      ↓
+             [OpenAI GPT API]
+                      ↓
+        Generate intelligent answer
+                      ↓
+            Return to User
+                      ↓
+                    USER
+            Gets smart answer! 🎉
+
+
+═══════════════════════════════════════════════════════════════════
+
+IN OUR PROJECT:
+═══════════════
+
+File responsible for each step:
+
+✓ Document Loading    → app/rag/document_loader.py
+✓ Chunking            → app/rag/document_loader.py
+✓ Embeddings          → app/rag/embeddings.py
+✓ Vector Storage      → app/rag/vector_store.py
+✓ Similarity Search   → app/rag/vector_store.py
+✓ API Endpoints       → app/api/routes.py
+✓ GPT Integration     → app/api/routes.py
+✓ Configuration       → config.py
+
+
+═══════════════════════════════════════════════════════════════════
+
+KEY CONCEPTS:
+═════════════
+
+Vector: Array of numbers representing meaning
+Embedding: Process of converting text to vectors
+Cosine Similarity: Measure of how similar two vectors are
+Augmentation: Adding retrieved documents to the prompt
+RAG: Combining retrieval + augmentation + generation
+Top-K: Number of top results to retrieve (usually 3-5)
+Chunk: Small piece of document (for better embeddings)
+Relevance Score: How confident the answer is (0-1)
+
+
+═══════════════════════════════════════════════════════════════════
+
+That's the complete RAG flow! Our system implements all these
+steps automatically. Just add documents and ask questions! 🚀

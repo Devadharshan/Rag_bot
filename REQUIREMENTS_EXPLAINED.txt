@@ -1,0 +1,50 @@
+"""
+REQUIREMENTS EXPLANATION
+
+This file explains what each dependency in requirements.txt does.
+
+Core Framework:
+- fastapi: Modern web framework for building REST APIs
+- uvicorn: ASGI server to run FastAPI applications
+- pydantic: Data validation using Python type annotations
+- pydantic-settings: Load configuration from environment variables
+
+OpenAI Integration:
+- openai: Official OpenAI Python client for accessing GPT and embeddings APIs
+
+Data Processing:
+- numpy: Numerical computing library for vector operations
+- python-multipart: Support for file uploads in FastAPI
+
+Document Processing:
+- pypdf: Extract text from PDF files
+
+Utilities:
+- python-dotenv: Load environment variables from .env files
+- requests: HTTP client for making API requests
+
+Installation:
+    pip install -r requirements.txt
+
+Compatibility:
+- Python 3.8+
+- All packages are compatible with Windows, macOS, and Linux
+"""
+
+# Core dependencies
+fastapi==0.104.1              # Web framework
+uvicorn==0.24.0              # ASGI server
+pydantic==2.5.0              # Data validation
+pydantic-settings==2.1.0     # Environment configuration
+
+# OpenAI
+openai==1.3.0                # GPT and embeddings API
+
+# Data processing
+numpy==1.24.3                # Numerical computing
+pypdf==3.17.1                # PDF processing
+python-multipart==0.0.6      # File uploads
+
+# Utilities
+python-dotenv==1.0.0         # Environment variables
+requests==2.31.0             # HTTP requests

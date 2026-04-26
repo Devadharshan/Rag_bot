@@ -1,0 +1,193 @@
+# Sample Document - Introduction to Artificial Intelligence
+
+## What is Artificial Intelligence?
+
+Artificial Intelligence (AI) refers to the simulation of human intelligence processes by machines, especially computer systems. These processes include learning, reasoning, problem-solving, perception, and language understanding.
+
+## History of AI
+
+The term "Artificial Intelligence" was coined in 1956 at the Dartmouth Conference. Since then, AI has evolved through several waves:
+
+### Early Years (1956-1974)
+- Researchers were optimistic about creating intelligent machines
+- Focused on symbolic reasoning and logic
+- Limited computational power was a major constraint
+
+### AI Winter (1974-1980)
+- Reduced funding and interest
+- Unrealistic expectations not met
+- Limitations of early approaches became apparent
+
+### Expert Systems Era (1980-1987)
+- AI found practical applications
+- Knowledge-based systems were developed
+- Second AI winter followed after the expert systems market collapsed
+
+### Modern AI Renaissance (1997-Present)
+- Deep learning and neural networks became practical
+- Moore's Law enabled faster computation
+- Big data became available for training
+- AlphaGo defeated world champion Lee Sedol in 2016
+- Transformer models and language models transformed NLP
+
+## Types of AI
+
+### 1. Narrow AI (Weak AI)
+- Designed to perform specific tasks
+- All current AI systems are narrow AI
+- Examples: Chess engines, recommendation systems, image recognition
+
+### 2. General AI (Strong AI)
+- Hypothetical AI with human-level intelligence
+- Can understand and learn any intellectual task
+- Does not exist yet
+
+### 3. Super AI (ASI)
+- Theoretical AI surpassing human intelligence
+- Purely speculative at this point
+
+## Machine Learning
+
+Machine Learning is a subset of AI where systems learn from data rather than being explicitly programmed.
+
+### Types of Machine Learning:
+
+#### Supervised Learning
+- Learns from labeled training data
+- Examples: Classification, Regression
+- Applications: Email spam detection, housing price prediction
+
+#### Unsupervised Learning
+- Finds patterns in unlabeled data
+- Examples: Clustering, Dimensionality reduction
+- Applications: Customer segmentation, anomaly detection
+
+#### Reinforcement Learning
+- Learns through trial and error with rewards
+- Examples: Game playing, Robotics
+- Applications: Autonomous vehicles, Game AI
+
+## Deep Learning
+
+Deep Learning uses artificial neural networks with multiple layers (deep networks) to learn hierarchical representations of data.
+
+### Key Architectures:
+
+1. **Convolutional Neural Networks (CNNs)**
+   - Designed for image processing
+   - Uses convolutional layers to extract features
+   - Applications: Image classification, Object detection
+
+2. **Recurrent Neural Networks (RNNs)**
+   - Designed for sequential data
+   - Can process variable-length sequences
+   - Applications: Language models, Time series prediction
+
+3. **Transformers**
+   - Based on attention mechanisms
+   - Process sequences in parallel
+   - Applications: Natural Language Processing (GPT, BERT)
+
+4. **Autoencoders**
+   - Learn compressed representations
+   - Used for dimensionality reduction
+   - Applications: Data denoising, Feature extraction
+
+## Natural Language Processing (NLP)
+
+NLP enables computers to understand and generate human language.
+
+### Key Tasks:
+- Text classification
+- Named entity recognition
+- Machine translation
+- Question answering
+- Sentiment analysis
+- Text generation
+
+### Recent Advances:
+- Word embeddings (Word2Vec, GloVe)
+- Contextual embeddings (BERT, ELMo)
+- Large language models (GPT-2, GPT-3, GPT-4)
+
+## Computer Vision
+
+Computer Vision enables machines to interpret visual information from the world.
+
+### Key Applications:
+- Image classification
+- Object detection
+- Face recognition
+- Autonomous vehicles
+- Medical imaging
+- Augmented reality
+
+## AI Ethics and Considerations
+
+As AI becomes more powerful, ethical considerations are crucial:
+
+### Key Concerns:
+1. **Bias and Fairness** - AI systems can perpetuate or amplify human biases
+2. **Transparency** - "Black box" decisions in critical applications
+3. **Privacy** - Data collection and usage concerns
+4. **Accountability** - Who is responsible when AI makes mistakes?
+5. **Job Displacement** - Automation replacing human workers
+6. **Safety** - Ensuring AI systems act safely and predictably
+
+## Current Applications of AI
+
+### Business
+- Customer service chatbots
+- Recommendation systems
+- Fraud detection
+- Predictive analytics
+
+### Healthcare
+- Medical diagnosis
+- Drug discovery
+- Patient monitoring
+- Personalized treatment
+
+### Finance
+- Algorithmic trading
+- Risk assessment
+- Fraud detection
+- Credit scoring
+
+### Transportation
+- Autonomous vehicles
+- Traffic management
+- Route optimization
+
+### Creative Fields
+- Image generation
+- Music composition
+- Text generation
+- Video synthesis
+
+## The Future of AI
+
+### Near-term (1-5 years)
+- Continued improvement in large language models
+- Better multimodal AI (combining text, image, audio)
+- Increased AI adoption in business
+
+### Medium-term (5-15 years)
+- More general-purpose AI systems
+- Better integration of AI into everyday life
+- Advances in robotics
+
+### Long-term (15+ years)
+- Quest for artificial general intelligence (AGI)
+- Potential for superintelligent systems
+- Major societal transformations
+
+## Conclusion
+
+Artificial Intelligence is one of the most transformative technologies of our time. From narrow applications like image recognition to more general systems like large language models, AI is reshaping how we work, learn, and live.
+
+The field continues to evolve rapidly, with new breakthroughs regularly occurring. Understanding AI fundamentals is increasingly important for everyone, not just technologists.
+
+---
+
+**This is a sample document included with the RAG Chatbot project. You can replace it with your own documents for testing!**
